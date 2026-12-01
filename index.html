@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chúc Mừng Sinh Nhật Vợ Yêu</title>
+  <style>
+    :root {
+      --bg1: #2a0c2e;
+      --bg2: #120614;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --pink: #ff5d8f;
+      --pink-2: #ff8fab;
+      --gold: #ffd166;
+      --text: #fff8fa;
+      --muted: #f4cad8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2) 72%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .phone-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeUp 0.4s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    h1 span { color: var(--gold); }
+    p.lead {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cd-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .cd-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+    .cd-box span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      background: #1c081b;
+    }
+    .slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .slider img.active { display: block; }
+    .slide-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 12px 14px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .btn-main {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      box-shadow: 0 10px 26px rgba(255, 93, 143, 0.4);
+      cursor: pointer;
+    }
+    .btn-main:active { transform: scale(0.98); }
+
+    .btn-sub {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+    }
+
+    .wait-center { text-align: center; padding: 14px 4px; }
+    .gift-orb {
+      width: 88px;
+      height: 88px;
+      margin: 8px auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.28), rgba(255, 93, 143, 0.16));
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      animation: beat 1.5s infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.45); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(255, 209, 102, 0); }
+    }
+    .wait-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+
+    .unlock-center { text-align: center; padding: 8px 2px; }
+    .money-box {
+      margin: 16px 0 18px;
+      padding: 20px 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.18), rgba(255, 93, 143, 0.14));
+      border: 1px solid rgba(255, 209, 102, 0.55);
+    }
+    .money-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .money-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .money-note {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #fff;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .money-code {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <div class="phone-card">
+    <!-- 1. ĐẾM NGƯỢC & SLIDESHOW -->
+    <section id="s-intro" class="screen active">
+      <div class="tag">15 · 12 · 2026</div>
+      <h1>Chúc Mừng Sinh Nhật <span>Vợ Yêu</span></h1>
+      <p class="lead">Cảm ơn vợ vì đã luôn dịu dàng và đồng hành cùng gia đình mình. Xem lại vài tấm ảnh trước khi mở quà nhé!</p>
+
+      <div class="countdown">
+        <div class="cd-box"><strong id="d">00</strong><span>Ngày</span></div>
+        <div class="cd-box"><strong id="h">00</strong><span>Giờ</span></div>
+        <div class="cd-box"><strong id="m">00</strong><span>Phút</span></div>
+        <div class="cd-box"><strong id="s">00</strong><span>Giây</span></div>
+      </div>
+
+      <div class="slider">
+        <img class="active" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" alt="Kỷ niệm 1" data-cap="Những khoảnh khắc thật bình yên bên nhau" />
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Kỷ niệm 2" data-cap="Chúc vợ tuổi mới luôn rạng rỡ và khỏe mạnh" />
+        <img src="https://images.unsplash.com/photo-1513275382520-66d2e4c7c48b?auto=format&fit=crop&w=900&q=80" alt="Kỷ niệm 3" data-cap="Món quà nhỏ đang trên đường tới..." />
+        <div class="slide-cap" id="cap">Những khoảnh khắc thật bình yên bên nhau</div>
+      </div>
+
+      <button class="btn-main" id="btn-to-wait">Mở màn hình chờ quà</button>
+    </section>
+
+    <!-- 2. MÀN HÌNH CHỜ BẤT NGỜ -->
+    <section id="s-wait" class="screen">
+      <div class="wait-center">
+        <div class="gift-orb">🎁</div>
+        <h1>Đang Chờ <span>Ting Ting</span>...</h1>
+        <p class="lead">Vợ giữ nguyên màn hình điện thoại nhé, món quà bất ngờ sẽ tự bật lên ngay khi có tín hiệu.</p>
+        <p class="wait-hint" id="wait-sub">Đang lắng nghe tín hiệu...</p>
+        <button class="btn-sub" id="btn-back">Xem lại slideshow</button>
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KHI ĐÃ MỞ KHÓA -->
+    <section id="s-unlock" class="screen">
+      <div class="unlock-center">
+        <div class="tag">Bất Ngờ Đã Tới</div>
+        <h1>Ting Ting! Quà Sinh Nhật</h1>
+        <p class="lead">Chúc vợ sinh nhật thật vui, nhiều yêu thương và luôn mỉm cười mỗi ngày!</p>
+
+        <div class="money-box">
+          <div class="money-label">Quà sinh nhật dành cho vợ</div>
+          <div class="money-val" id="u-amount">0 VNĐ</div>
+          <div class="money-note" id="u-note"></div>
+          <div class="money-code" id="u-code"></div>
+        </div>
+
+        <button class="btn-main" id="btn-replay">Xem lại từ đầu</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_URL = "https://birthday-webhook-api-dhli.onrender.com/api/gift-status";
+    const TARGET_MS = new Date("2026-12-15T00:00:00+07:00").getTime();
+
+    // Nếu muốn hiển thị số tiền quà tặng cố định đẹp mắt trên máy vợ, điền số vào đây (ví dụ 5000000).
+    // Để null nếu muốn hiển thị đúng số tiền từ API.
+    const CUSTOM_DISPLAY_AMOUNT = null;
+
+    let timer = null;
+    let celebrated = false;
+
+    const screens = {
+      intro: document.getElementById("s-intro"),
+      wait: document.getElementById("s-wait"),
+      unlock: document.getElementById("s-unlock")
+    };
+
+    function go(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      screens[name].classList.add("active");
+    }
+
+    function tickCountdown() {
+      const diff = Math.max(0, TARGET_MS - Date.now());
+      document.getElementById("d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("h").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("m").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("s").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    const imgs = Array.from(document.querySelectorAll(".slider img"));
+    const capEl = document.getElementById("cap");
+    let idx = 0;
+    setInterval(() => {
+      imgs[idx].classList.remove("active");
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add("active");
+      capEl.textContent = imgs[idx].dataset.cap || "";
+    }, 3200);
+
+    function vnd(n) {
+      return new Intl.NumberFormat("vi-VN").format(Number(n || 0)) + " VNĐ";
+    }
+
+    function tingAndFireworks() {
+      if (celebrated) return;
+      celebrated = true;
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [880, 1174.66, 1567.98];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.13);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.13 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.13);
+          osc.stop(ctx.currentTime + i * 0.13 + 0.45);
+        });
+      } catch (_) {}
+
+      const canvas = document.getElementById("fx");
+      const c = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const dots = [];
+      const palette = ["#ff5d8f", "#ffd166", "#ff8fab", "#06d6a0", "#ffffff"];
+
+      for (let k = 0; k < 5; k++) {
+        const ox = canvas.width * (0.2 + Math.random() * 0.6);
+        const oy = canvas.height * (0.18 + Math.random() * 0.35);
+        for (let i = 0; i < 28; i++) {
+          const a = (Math.PI * 2 * i) / 28;
+          const sp = 1.8 + Math.random() * 3.6;
+          dots.push({
+            x: ox, y: oy,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 1,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function draw() {
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = dots.length - 1; i >= 0; i--) {
+          const p = dots[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.life -= 0.015;
+          if (p.life <= 0) { dots.splice(i, 1); continue; }
+          c.globalAlpha = p.life;
+          c.fillStyle = p.color;
+          c.beginPath();
+          c.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          c.fill();
+        }
+        if (dots.length > 0) requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    function showGift(data) {
+      if (timer) { clearInterval(timer); timer = null; }
+      const displayVal = CUSTOM_DISPLAY_AMOUNT !== null ? CUSTOM_DISPLAY_AMOUNT : data.amount;
+      document.getElementById("u-amount").textContent = vnd(displayVal);
+      document.getElementById("u-note").textContent = data.content ? `Lời chúc kèm quà: ${data.content}` : "Món quà sinh nhật đặc biệt dành cho vợ";
+      document.getElementById("u-code").textContent = data.referenceCode ? `Mã xác nhận: ${data.referenceCode}` : "";
+      go("unlock");
+      tingAndFireworks();
+    }
+
+    async function checkNow() {
+      try {
+        const r = await fetch(API_URL, { cache: "no-store" });
+        if (!r.ok) return;
+        const data = await r.json();
+        document.getElementById("wait-sub").textContent = "Đã sẵn sàng nhận bất ngờ...";
+        if (data.unlocked) showGift(data);
+      } catch (_) {
+        document.getElementById("wait-sub").textContent = "Đang kết nối...";
+      }
+    }
+
+    function startWait() {
+      celebrated = false;
+      go("wait");
+      if (timer) clearInterval(timer);
+      checkNow();
+      timer = setInterval(checkNow, 2000);
+    }
+
+    document.getElementById("btn-to-wait").addEventListener("click", startWait);
+    document.getElementById("btn-back").addEventListener("click", () => {
+      if (timer) clearInterval(timer);
+      go("intro");
+    });
+    document.getElementById("btn-replay").addEventListener("click", () => go("intro"));
+  </script>
+</body>
+</html>
