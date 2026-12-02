@@ -12,17 +12,16 @@
       --bg-a: #fff8fa;
       --bg-b: #ffe9f0;
       --bg-c: #fff2e6;
-      --card: rgba(255, 255, 255, 0.84);
-      --card-soft: rgba(255, 246, 249, 0.92);
-      --border: rgba(235, 110, 152, 0.22);
+      --card: rgba(255, 255, 255, 0.86);
+      --card-soft: rgba(255, 246, 249, 0.94);
+      --border: rgba(235, 110, 152, 0.24);
       --rose: #e85d8a;
       --rose-deep: #d44272;
-      --rose-soft: #ffd6e4;
       --ink: #3d1829;
       --muted: #7c4a60;
       --gold-text: #b86b00;
       --gold-bg: #fff3d1;
-      --gold-border: rgba(219, 156, 36, 0.35);
+      --gold-border: rgba(219, 156, 36, 0.38);
     }
 
     * {
@@ -48,7 +47,6 @@
       position: relative;
     }
 
-    /* Tim & ánh sáng dịu bay trên nền sáng */
     .hearts-layer {
       position: fixed;
       inset: 0;
@@ -70,15 +68,11 @@
         transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg);
         opacity: 0;
       }
-      15% {
-        opacity: var(--max-op, 0.35);
-      }
+      15% { opacity: var(--max-op, 0.35); }
       50% {
         transform: translateY(-50vh) translateX(var(--sway, 16px)) scale(1) rotate(8deg);
       }
-      85% {
-        opacity: var(--max-op, 0.35);
-      }
+      85% { opacity: var(--max-op, 0.35); }
       100% {
         transform: translateY(-112vh) translateX(calc(var(--sway, 16px) * -0.6)) scale(1.08) rotate(-6deg);
         opacity: 0;
@@ -145,45 +139,31 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(212, 66, 114, 0.08);
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .music-btn:active {
-      transform: scale(0.96);
     }
 
     .music-btn.muted {
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
     }
 
-    .screen {
-      display: none;
-    }
-
+    .screen { display: none; }
     .screen.active {
       display: block;
-      animation: softReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: softReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes softReveal {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 700;
       line-height: 1.12;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     h1 .highlight {
@@ -192,40 +172,50 @@
     }
 
     p.wish {
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.55;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
     .cd-item {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 4px;
+      border-radius: 16px;
+      padding: 8px 4px;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(212, 66, 114, 0.06);
     }
 
     .cd-item strong {
       display: block;
-      font-size: 1.32rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--rose-deep);
       line-height: 1.2;
     }
 
     .cd-item span {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    .photo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 8px;
+      padding: 0 2px;
     }
 
     .gallery-box {
@@ -238,6 +228,7 @@
       background: #ffeef4;
       margin-bottom: 10px;
       box-shadow: 0 12px 26px rgba(196, 84, 124, 0.14);
+      cursor: pointer;
     }
 
     .gallery-box img {
@@ -247,19 +238,29 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1);
-      transition: opacity 0.8s ease;
       pointer-events: none;
     }
 
     .gallery-box img.active {
       opacity: 1;
-      animation: kenBurns 6.5s ease-in-out forwards;
+      z-index: 1;
+      animation: photoEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, kenBurns 6s ease-in-out 0.35s forwards;
+    }
+
+    @keyframes photoEnter {
+      0% {
+        opacity: 0;
+        transform: translateX(26px) scale(0.96) rotate(1.2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+      }
     }
 
     @keyframes kenBurns {
       0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.08) translate(-1.5%, -1.5%); }
+      100% { transform: scale(1.06) translate(-1%, -1%); }
     }
 
     .gallery-caption {
@@ -268,28 +269,32 @@
       right: 0;
       bottom: 0;
       padding: 24px 14px 12px;
-      background: linear-gradient(transparent, rgba(48, 16, 32, 0.78));
-      font-size: 0.86rem;
+      background: linear-gradient(transparent, rgba(48, 16, 32, 0.82));
+      font-size: 0.85rem;
       color: #fff;
       line-height: 1.4;
-      z-index: 2;
+      z-index: 3;
     }
 
     .dots {
       display: flex;
       justify-content: center;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      background: rgba(212, 66, 114, 0.25);
+      background: rgba(212, 66, 114, 0.22);
       border: none;
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
+      transition: all 0.25s ease;
+    }
+
+    .dot.visited {
+      background: rgba(212, 66, 114, 0.55);
     }
 
     .dot.active {
@@ -297,23 +302,57 @@
       background: var(--rose-deep);
     }
 
+    .btn-next-photo {
+      width: 100%;
+      border: 1.5px solid rgba(212, 66, 114, 0.35);
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 66, 114, 0.1);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .btn-next-photo:active {
+      transform: scale(0.98);
+      background: #fff5f8;
+    }
+
+    /* Nút Xem Bất Ngờ chỉ hiện khi tới ảnh cuối cùng (ảnh thứ 10) */
+    #surprise-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #surprise-wrap.visible {
+      display: block;
+      animation: popSurprise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popSurprise {
+      0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+      70% { transform: translateY(-2px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .btn-love {
       width: 100%;
       border: none;
       border-radius: 20px;
       padding: 15px 18px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       color: #fff;
       background: linear-gradient(135deg, var(--rose), var(--rose-deep));
-      box-shadow: 0 12px 26px rgba(212, 66, 114, 0.32);
+      box-shadow: 0 12px 26px rgba(212, 66, 114, 0.34);
       cursor: pointer;
       transition: transform 0.16s ease;
     }
 
-    .btn-love:active {
-      transform: scale(0.98);
-    }
+    .btn-love:active { transform: scale(0.98); }
 
     .btn-soft {
       width: 100%;
@@ -328,10 +367,7 @@
       cursor: pointer;
     }
 
-    .center-block {
-      text-align: center;
-      padding: 8px 2px;
-    }
+    .center-block { text-align: center; padding: 8px 2px; }
 
     .heart-halo {
       width: 92px;
@@ -348,14 +384,8 @@
     }
 
     @keyframes gentlePulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(232, 93, 138, 0.28);
-      }
-      50% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 18px rgba(232, 93, 138, 0);
-      }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 93, 138, 0.28); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(232, 93, 138, 0); }
     }
 
     .status-text {
@@ -374,33 +404,10 @@
       box-shadow: 0 12px 28px rgba(219, 156, 36, 0.14);
     }
 
-    .gift-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .gift-amount {
-      font-size: 2.05rem;
-      font-weight: 800;
-      color: var(--rose-deep);
-      line-height: 1.2;
-    }
-
-    .gift-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ink);
-      line-height: 1.5;
-      word-break: break-word;
-    }
-
-    .gift-ref {
-      margin-top: 6px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .gift-label { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .gift-amount { font-size: 2.05rem; font-weight: 800; color: var(--rose-deep); line-height: 1.2; }
+    .gift-msg { margin-top: 10px; font-size: 0.9rem; color: var(--ink); line-height: 1.5; word-break: break-word; }
+    .gift-ref { margin-top: 6px; font-size: 0.76rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -416,10 +423,10 @@
       </button>
     </div>
 
-    <!-- MÀN HÌNH 1: CHÚC MỪNG, ĐẾM NGƯỢC & ALBUM ẢNH -->
+    <!-- MÀN HÌNH 1: ĐẾM NGƯỢC & ALBUM 10 ẢNH -->
     <section id="screen-intro" class="screen active">
       <h1>Chúc Mừng Sinh Nhật <span class="highlight">Vợ Yêu</span></h1>
-      <p class="wish">Cảm ơn vợ vì đã luôn dịu dàng, vun vén và mang lại thật nhiều yêu thương cho gia đình mình.</p>
+      <p class="wish">Bấm xem lần lượt từng tấm ảnh kỷ niệm đến tấm cuối cùng để mở bất ngờ dành cho vợ nhé.</p>
 
       <div class="countdown">
         <div class="cd-item"><strong id="cd-d">00</strong><span>Ngày</span></div>
@@ -428,12 +435,23 @@
         <div class="cd-item"><strong id="cd-s">00</strong><span>Giây</span></div>
       </div>
 
-      <div class="gallery-box" id="gallery-box">
+      <div class="photo-meta">
+        <span id="photo-counter">Ảnh 1 / 10</span>
+        <span id="photo-tip">Bấm vào ảnh hoặc nút bên dưới để xem tiếp</span>
+      </div>
+
+      <div class="gallery-box" id="gallery-box" title="Bấm để xem ảnh tiếp theo">
         <div class="gallery-caption" id="gallery-caption"></div>
       </div>
+
       <div class="dots" id="dots"></div>
 
-      <button type="button" class="btn-love" id="btn-to-wait">Mở Màn Hình Chờ Bất Ngờ</button>
+      <button type="button" class="btn-next-photo" id="btn-next-photo">Ảnh tiếp theo →</button>
+
+      <!-- CHỈ HIỆN KHI ĐẾN ẢNH THỨ 10 (ẢNH CUỐI CÙNG) -->
+      <div id="surprise-wrap">
+        <button type="button" class="btn-love" id="btn-surprise">Xem Bất Ngờ 🎁</button>
+      </div>
     </section>
 
     <!-- MÀN HÌNH 2: CHỜ TÍN HIỆU TỪ BACKEND -->
@@ -443,7 +461,7 @@
         <h1>Đang Chờ <span class="highlight">Ting Ting</span>...</h1>
         <p class="wish">Vợ giữ nguyên màn hình điện thoại nhé, món quà bất ngờ sẽ tự động bật sáng ngay khi có tín hiệu.</p>
         <p class="status-text" id="wait-status">Đang lắng nghe yêu thương...</p>
-        <button type="button" class="btn-soft" id="btn-back">Quay lại album ảnh</button>
+        <button type="button" class="btn-soft" id="btn-back">Xem lại album ảnh</button>
       </div>
     </section>
 
@@ -467,45 +485,68 @@
 
   <script>
     // =========================================================================
-    // 1. KHU VỰC THÊM ẢNH CỦA BẠN:
-    // Thêm/sửa ảnh tại đây. Có thể dùng link https://... hoặc đặt file ảnh
-    // cùng thư mục GitHub Pages và ghi tên file trực tiếp (vd: "anh-1.jpg").
+    // 1. DANH SÁCH 10 ẢNH KỶ NIỆM:
+    // Bạn có thể thay từng link hoặc đặt ảnh trong cùng thư mục GitHub Pages
+    // và ghi tên file trực tiếp (vd: src: "anh-01.jpg").
+    // Nút "Xem Bất Ngờ" chỉ xuất hiện khi vợ bấm tới ảnh số 10 (ảnh cuối).
     // =========================================================================
     const USER_PHOTOS = [
       {
         src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
-        caption: "Mỗi khoảnh khắc bên vợ đều là điều dịu dàng nhất"
+        caption: "1/10 · Ngày đầu mình bên nhau, mọi thứ đều thật dịu dàng"
       },
       {
         src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
-        caption: "Cảm ơn vợ vì tất cả những yêu thương dành cho gia đình"
+        caption: "2/10 · Cảm ơn vợ vì nụ cười luôn làm sáng bừng cả ngày"
       },
       {
         src: "https://images.unsplash.com/photo-1513275382520-66d2e4c7c48b?auto=format&fit=crop&w=900&q=80",
-        caption: "Chúc vợ sinh nhật thật rạng rỡ và luôn mỉm cười"
+        caption: "3/10 · Những buổi chiều bình yên cùng nhau đi dạo"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80",
+        caption: "4/10 · Từng khoảnh khắc nhỏ đều trở thành kỷ niệm đẹp"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
+        caption: "5/10 · Cảm ơn vợ vì luôn kiên nhẫn và thấu hiểu"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        caption: "6/10 · Hành trình xây dựng tổ ấm nhỏ ngập tràn yêu thương"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80",
+        caption: "7/10 · Những chuyến đi đáng nhớ lưu giữ bao niềm vui"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1501901609772-df0848060b33?auto=format&fit=crop&w=900&q=80",
+        caption: "8/10 · Dù bận rộn thế nào, về nhà có vợ là thấy bình yên"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80",
+        caption: "9/10 · Thêm một tuổi mới, chúc vợ luôn khỏe mạnh và rạng rỡ"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        caption: "10/10 · Tới tấm cuối rồi! Bấm Xem Bất Ngờ ngay nhé vợ yêu"
       }
-      // Ví dụ thêm ảnh mới:
-      // ,{ src: "ky-niem-4.jpg", caption: "Chuyến đi đáng nhớ của cả nhà" }
     ];
 
     // =========================================================================
-    // 2. NHẠC NỀN XUYÊN SUỐT (TÙY CHỌN FILE MP3 HOẶC TỰ ĐÁNH ĐÀN PIANO DỊU)
-    // Nếu bạn có file nhạc mp3 riêng (vd: "nhac-nen.mp3") đặt cùng thư mục,
-    // hãy điền tên file vào BACKGROUND_MUSIC_MP3. Nếu để "", hệ thống sẽ tự
-    // phát giai điệu piano nhẹ nhàng xuyên suốt bằng Web Audio.
+    // 2. NHẠC NỀN XUYÊN SUỐT
+    // Điền tên file mp3 nếu có (vd: "nhac-nen.mp3"), hoặc để "" để tự phát giai điệu
+    // piano dịu nhẹ bằng Web Audio.
     // =========================================================================
     const BACKGROUND_MUSIC_MP3 = "";
 
     const API_URL = "https://birthday-webhook-api-dhli.onrender.com/api/gift-status";
     const TARGET_MS = new Date("2026-12-15T00:00:00+07:00").getTime();
 
-    // Nếu muốn hiển thị số tiền quà tặng cố định đẹp mắt (ví dụ 5000000), điền số vào đây.
-    // Để null nếu muốn hiển thị đúng số tiền từ API.
+    // Điền số tiền hiển thị cố định nếu muốn (vd: 5000000), hoặc để null để lấy từ API.
     const CUSTOM_DISPLAY_AMOUNT = null;
 
-    // =========================================================================
-    // HỆ THỐNG NHẠC NỀN XUYÊN SUỐT
-    // =========================================================================
+    // Nhạc nền xuyên suốt
     const musicController = (() => {
       let enabled = true;
       let audioCtx = null;
@@ -517,7 +558,6 @@
       const label = document.getElementById("music-label");
       const icon = document.getElementById("music-icon");
 
-      // Chuỗi nốt nhạc nhẹ nhàng (C major / A minor / F major / G major arpeggio)
       const notes = [
         261.63, 329.63, 392.00, 523.25,
         220.00, 261.63, 329.63, 440.00,
@@ -544,11 +584,9 @@
         const gain = audioCtx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, now);
-
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(0.045, now + 0.08);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
@@ -599,20 +637,17 @@
         }
       }
 
-      function unlockOnGesture() {
-        if (enabled) startMusic();
-      }
-
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         setEnabled(!enabled);
       });
 
       ["pointerdown", "touchstart", "click"].forEach((evt) => {
-        document.addEventListener(evt, unlockOnGesture, { once: false, passive: true });
+        document.addEventListener(evt, () => {
+          if (enabled) startMusic();
+        }, { once: false, passive: true });
       });
 
-      // Thử phát ngay khi tải trang
       window.addEventListener("load", () => {
         updateUI();
         startMusic();
@@ -665,59 +700,82 @@
       }
     })();
 
-    // Render slideshow từ USER_PHOTOS
+    // Album 10 ảnh: bấm xem qua từng ảnh có animation, tới ảnh cuối mới hiện nút Xem Bất Ngờ
     const galleryBox = document.getElementById("gallery-box");
     const captionEl = document.getElementById("gallery-caption");
     const dotsWrap = document.getElementById("dots");
-    let currentSlide = 0;
-    let slideTimer = null;
+    const counterEl = document.getElementById("photo-counter");
+    const tipEl = document.getElementById("photo-tip");
+    const btnNextPhoto = document.getElementById("btn-next-photo");
+    const surpriseWrap = document.getElementById("surprise-wrap");
+
+    let currentIdx = 0;
+    let maxVisitedIdx = 0;
 
     const slideImgs = USER_PHOTOS.map((item, idx) => {
       const img = document.createElement("img");
       img.src = item.src;
       img.alt = item.caption || `Ảnh ${idx + 1}`;
-      if (idx === 0) img.classList.add("active");
       galleryBox.insertBefore(img, captionEl);
 
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = `dot${idx === 0 ? " active" : ""}`;
-      dot.setAttribute("aria-label", `Ảnh ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        setSlide(idx);
-        restartSlideTimer();
-      });
+      const dot = document.createElement("span");
+      dot.className = "dot";
       dotsWrap.appendChild(dot);
       return img;
     });
 
-    const dotBtns = Array.from(dotsWrap.querySelectorAll(".dot"));
+    const dotEls = Array.from(dotsWrap.querySelectorAll(".dot"));
 
-    function setSlide(index) {
-      if (!slideImgs.length) return;
+    function renderPhoto(index) {
+      const total = slideImgs.length;
+      if (!total) return;
+
+      currentIdx = Math.max(0, Math.min(index, total - 1));
+      if (currentIdx > maxVisitedIdx) {
+        maxVisitedIdx = currentIdx;
+      }
+
       slideImgs.forEach((img, i) => {
         img.classList.remove("active");
-        if (i === index) {
+        if (i === currentIdx) {
           void img.offsetWidth;
           img.classList.add("active");
         }
       });
-      dotBtns.forEach((d, i) => d.classList.toggle("active", i === index));
-      captionEl.textContent = USER_PHOTOS[index]?.caption || "";
-      currentSlide = index;
-    }
 
-    function restartSlideTimer() {
-      if (slideTimer) clearInterval(slideTimer);
-      if (slideImgs.length > 1) {
-        slideTimer = setInterval(() => {
-          setSlide((currentSlide + 1) % slideImgs.length);
-        }, 4200);
+      dotEls.forEach((d, i) => {
+        d.classList.toggle("active", i === currentIdx);
+        d.classList.toggle("visited", i <= maxVisitedIdx && i !== currentIdx);
+      });
+
+      counterEl.textContent = `Ảnh ${currentIdx + 1} / ${total}`;
+      captionEl.textContent = USER_PHOTOS[currentIdx]?.caption || "";
+
+      const isLastPhoto = currentIdx === total - 1;
+      if (isLastPhoto) {
+        surpriseWrap.classList.add("visible");
+        btnNextPhoto.textContent = "Xem lại từ ảnh đầu ↺";
+        tipEl.textContent = "Đã xem hết 10 ảnh kỷ niệm!";
+      } else {
+        surpriseWrap.classList.remove("visible");
+        btnNextPhoto.textContent = `Ảnh tiếp theo (${currentIdx + 2}/${total}) →`;
+        tipEl.textContent = `Còn ${total - 1 - currentIdx} ảnh nữa tới nút bất ngờ`;
       }
     }
 
-    setSlide(0);
-    restartSlideTimer();
+    function goNextPhoto() {
+      const total = slideImgs.length;
+      if (!total) return;
+      if (currentIdx < total - 1) {
+        renderPhoto(currentIdx + 1);
+      } else {
+        renderPhoto(0);
+      }
+    }
+
+    galleryBox.addEventListener("click", goNextPhoto);
+    btnNextPhoto.addEventListener("click", goNextPhoto);
+    renderPhoto(0);
 
     // Đếm ngược tới 15/12/2026
     function tickCountdown() {
@@ -833,7 +891,7 @@
       }
     }
 
-    document.getElementById("btn-to-wait").addEventListener("click", () => {
+    document.getElementById("btn-surprise").addEventListener("click", () => {
       celebrated = false;
       go("waiting");
       if (pollTimer) clearInterval(pollTimer);
@@ -847,6 +905,7 @@
     });
 
     document.getElementById("btn-replay").addEventListener("click", () => {
+      renderPhoto(0);
       go("intro");
     });
   </script>
