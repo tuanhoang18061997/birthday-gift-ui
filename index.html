@@ -2,555 +2,170 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chúc Mừng Sinh Nhật Vợ Yêu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-a: #fff8fa;
-      --bg-b: #ffe9f0;
-      --bg-c: #fff2e6;
-      --card: rgba(255, 255, 255, 0.86);
-      --card-soft: rgba(255, 246, 249, 0.94);
-      --border: rgba(235, 110, 152, 0.24);
-      --rose: #e85d8a;
-      --rose-deep: #d44272;
-      --ink: #3d1829;
-      --muted: #7c4a60;
-      --gold-text: #b86b00;
-      --gold-bg: #fff3d1;
-      --gold-border: rgba(219, 156, 36, 0.38);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100dvh;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 168, 198, 0.36), transparent 45%),
-        radial-gradient(circle at 88% 15%, rgba(255, 214, 153, 0.38), transparent 44%),
-        linear-gradient(160deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c) 100%);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 14px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .hearts-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .floating-heart {
-      position: absolute;
-      bottom: -40px;
-      color: var(--rose);
-      opacity: 0;
-      animation: floatUp var(--dur, 10s) linear var(--delay, 0s) infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg);
-        opacity: 0;
-      }
-      15% { opacity: var(--max-op, 0.35); }
-      50% {
-        transform: translateY(-50vh) translateX(var(--sway, 16px)) scale(1) rotate(8deg);
-      }
-      85% { opacity: var(--max-op, 0.35); }
-      100% {
-        transform: translateY(-112vh) translateX(calc(var(--sway, 16px) * -0.6)) scale(1.08) rotate(-6deg);
-        opacity: 0;
-      }
-    }
-
-    canvas#fx {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 20px 18px 24px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow:
-        0 20px 50px rgba(196, 84, 124, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      position: relative;
-      z-index: 5;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold-text);
-      background: var(--gold-bg);
-      border: 1px solid var(--gold-border);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .music-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--rose-deep);
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(212, 66, 114, 0.08);
-    }
-
-    .music-btn.muted {
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .screen { display: none; }
-    .screen.active {
-      display: block;
-      animation: softReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes softReveal {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.12;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    h1 .highlight {
-      font-style: italic;
-      color: var(--rose-deep);
-    }
-
-    p.wish {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .cd-item {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px 4px;
-      text-align: center;
-    }
-
-    .cd-item strong {
-      display: block;
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: var(--rose-deep);
-      line-height: 1.2;
-    }
-
-    .cd-item span {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .photo-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--rose-deep);
-      margin-bottom: 8px;
-      padding: 0 2px;
-    }
-
-    .gallery-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #ffeef4;
-      margin-bottom: 10px;
-      box-shadow: 0 12px 26px rgba(196, 84, 124, 0.14);
-      cursor: pointer;
-    }
-
-    .gallery-box img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .gallery-box img.active {
-      opacity: 1;
-      z-index: 1;
-      animation: photoEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, kenBurns 6s ease-in-out 0.35s forwards;
-    }
-
-    @keyframes photoEnter {
-      0% {
-        opacity: 0;
-        transform: translateX(26px) scale(0.96) rotate(1.2deg);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1) rotate(0deg);
-      }
-    }
-
-    @keyframes kenBurns {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.06) translate(-1%, -1%); }
-    }
-
-    .gallery-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 24px 14px 12px;
-      background: linear-gradient(transparent, rgba(48, 16, 32, 0.82));
-      font-size: 0.85rem;
-      color: #fff;
-      line-height: 1.4;
-      z-index: 3;
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(212, 66, 114, 0.22);
-      border: none;
-      transition: all 0.25s ease;
-    }
-
-    .dot.visited {
-      background: rgba(212, 66, 114, 0.55);
-    }
-
-    .dot.active {
-      width: 20px;
-      background: var(--rose-deep);
-    }
-
-    .btn-next-photo {
-      width: 100%;
-      border: 1.5px solid rgba(212, 66, 114, 0.35);
-      border-radius: 18px;
-      padding: 13px 16px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--rose-deep);
-      background: #fff;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(212, 66, 114, 0.1);
-      transition: transform 0.16s ease, background 0.2s ease;
-    }
-
-    .btn-next-photo:active {
-      transform: scale(0.98);
-      background: #fff5f8;
-    }
-
-    /* Nút Xem Bất Ngờ chỉ hiện khi tới ảnh cuối cùng (ảnh thứ 10) */
-    #surprise-wrap {
-      display: none;
-      margin-top: 10px;
-    }
-
-    #surprise-wrap.visible {
-      display: block;
-      animation: popSurprise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes popSurprise {
-      0% { opacity: 0; transform: translateY(10px) scale(0.94); }
-      70% { transform: translateY(-2px) scale(1.02); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .btn-love {
-      width: 100%;
-      border: none;
-      border-radius: 20px;
-      padding: 15px 18px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
-      box-shadow: 0 12px 26px rgba(212, 66, 114, 0.34);
-      cursor: pointer;
-      transition: transform 0.16s ease;
-    }
-
-    .btn-love:active { transform: scale(0.98); }
-
-    .btn-soft {
-      width: 100%;
-      margin-top: 10px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .center-block { text-align: center; padding: 8px 2px; }
-
-    .heart-halo {
-      width: 92px;
-      height: 92px;
-      margin: 6px auto 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffe0eb, #fff4f8);
-      border: 2px solid rgba(232, 93, 138, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      animation: gentlePulse 2s ease-in-out infinite;
-    }
-
-    @keyframes gentlePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 93, 138, 0.28); }
-      50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(232, 93, 138, 0); }
-    }
-
-    .status-text {
-      font-size: 0.8rem;
-      color: var(--rose-deep);
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    .gift-box {
-      margin: 16px 0 18px;
-      padding: 22px 16px;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #fff6dc, #ffeaf2);
-      border: 1.5px solid var(--gold-border);
-      box-shadow: 0 12px 28px rgba(219, 156, 36, 0.14);
-    }
-
-    .gift-label { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .gift-amount { font-size: 2.05rem; font-weight: 800; color: var(--rose-deep); line-height: 1.2; }
-    .gift-msg { margin-top: 10px; font-size: 0.9rem; color: var(--ink); line-height: 1.5; word-break: break-word; }
-    .gift-ref { margin-top: 6px; font-size: 0.76rem; color: var(--muted); }
-  </style>
+  <meta name="theme-color" content="#fbf4ee" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="birthday-scene.js"></script>
 </head>
 <body>
-  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
-  <canvas id="fx"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <main class="card">
-    <div class="top-bar">
-      <div class="date-pill" id="top-pill">15 · 12 · 2026</div>
-      <button type="button" class="music-btn" id="music-toggle" aria-label="Bật hoặc tắt nhạc nền">
-        <span id="music-icon">♪</span>
-        <span id="music-label">Nhạc: Bật</span>
-      </button>
-    </div>
-
-    <!-- MÀN HÌNH 1: ĐẾM NGƯỢC & ALBUM 10 ẢNH -->
-    <section id="screen-intro" class="screen active">
-      <h1>Chúc Mừng Sinh Nhật <span class="highlight">Vợ Yêu</span></h1>
-      <p class="wish">Bấm xem lần lượt từng tấm ảnh kỷ niệm đến tấm cuối cùng để mở bất ngờ dành cho vợ nhé.</p>
-
-      <div class="countdown">
-        <div class="cd-item"><strong id="cd-d">00</strong><span>Ngày</span></div>
-        <div class="cd-item"><strong id="cd-h">00</strong><span>Giờ</span></div>
-        <div class="cd-item"><strong id="cd-m">00</strong><span>Phút</span></div>
-        <div class="cd-item"><strong id="cd-s">00</strong><span>Giây</span></div>
+  <main class="page-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♡</span>
+        <div>
+          <span class="brand-name">Gửi vợ yêu</span>
+          <time class="date-pill" datetime="2026-12-15">15.12.2026</time>
+        </div>
       </div>
-
-      <div class="photo-meta">
-        <span id="photo-counter">Ảnh 1 / 10</span>
-        <span id="photo-tip">Bấm vào ảnh hoặc nút bên dưới để xem tiếp</span>
+      <div class="page-controls">
+        <p class="step-counter" id="step-counter">Bước 1 / 4</p>
+        <button type="button" class="music-btn" id="music-toggle" aria-pressed="true" aria-label="Nhạc nền">
+          <span id="music-icon" aria-hidden="true">♪</span>
+          <span id="music-label">Nhạc: Bật</span>
+        </button>
       </div>
+    </header>
 
-      <div class="gallery-box" id="gallery-box" title="Bấm để xem ảnh tiếp theo">
-        <div class="gallery-caption" id="gallery-caption"></div>
-      </div>
-
-      <div class="dots" id="dots"></div>
-
-      <button type="button" class="btn-next-photo" id="btn-next-photo">Ảnh tiếp theo →</button>
-
-      <!-- CHỈ HIỆN KHI ĐẾN ẢNH THỨ 10 (ẢNH CUỐI CÙNG) -->
-      <div id="surprise-wrap">
-        <button type="button" class="btn-love" id="btn-surprise">Xem Bất Ngờ 🎁</button>
-      </div>
-    </section>
-
-    <!-- MÀN HÌNH 2: CHỜ TÍN HIỆU TỪ BACKEND -->
-    <section id="screen-waiting" class="screen">
-      <div class="center-block">
-        <div class="heart-halo">💝</div>
-        <h1>Đang Chờ <span class="highlight">Ting Ting</span>...</h1>
-        <p class="wish">Vợ giữ nguyên màn hình điện thoại nhé, món quà bất ngờ sẽ tự động bật sáng ngay khi có tín hiệu.</p>
-        <p class="status-text" id="wait-status">Đang lắng nghe yêu thương...</p>
-        <button type="button" class="btn-soft" id="btn-back">Xem lại album ảnh</button>
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="occasion">Dành riêng cho vợ</p>
+          <h1 id="intro-heading" tabindex="-1"><span id="countdown-title">Sắp đến ngày</span><br /> <em id="countdown-accent">của vợ rồi!</em></h1>
+          <p class="wish" id="birthday-ready" role="status">Đến sinh nhật, vợ mở thư anh viết nhé.</p>
+          <div class="countdown-block">
+            <p class="countdown-label">Đếm ngược đến sinh nhật</p>
+            <div class="countdown">
+              <div class="cd-item"><strong id="cd-d">00</strong><span>Ngày</span></div>
+              <div class="cd-item"><strong id="cd-h">00</strong><span>Giờ</span></div>
+              <div class="cd-item"><strong id="cd-m">00</strong><span>Phút</span></div>
+              <div class="cd-item"><strong id="cd-s">00</strong><span>Giây</span></div>
+            </div>
+          </div>
+          <button type="button" class="btn-love step-next" id="btn-letter" hidden>Mở thư của anh <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="heart-scene" id="heart-scene" aria-hidden="true">
+          <div class="scene-glow"></div>
+          <div class="scene-shadow"></div>
+          <div class="scene-fallback">
+            <span class="fallback-heart"></span>
+            <span class="fallback-orbit"></span>
+            <span class="fallback-sparkle">✦</span>
+            <span class="fallback-sparkle small">✧</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- MÀN HÌNH 3: KHI ĐÃ MỞ KHÓA -->
-    <section id="screen-unlocked" class="screen">
-      <div class="center-block">
-        <h1>Ting Ting! <span class="highlight">Quà Cho Vợ</span></h1>
-        <p class="wish">Chúc vợ tuổi mới luôn rạng rỡ, bình an, mạnh khỏe và hạnh phúc trọn vẹn bên gia đình.</p>
+    <section id="screen-letter" class="screen" aria-labelledby="letter-heading">
+      <div class="letter-card">
+        <div class="letter-paper">
+          <div class="letter-seal" aria-hidden="true">♡</div>
+          <h1 id="letter-heading" tabindex="-1"><em>Vợ yêu,</em></h1>
+          <p class="letter-text" id="letter-text">
+            Chúc mừng sinh nhật em. Anh ngồi viết mấy dòng này mà cứ sửa tới sửa lui. “Anh thương em” thì viết có một dòng, còn kể hết vì sao anh thương em chắc phải thêm vài trang nữa.
+
+            Anh thích cả những ngày hai đứa chẳng làm gì đặc biệt. Cùng ăn một bữa cơm, kể nhau nghe hôm nay có chuyện gì, rồi đang nói chuyện này lại lạc sang chuyện khác. Có hôm anh chẳng nhớ mình đã kể gì, chỉ nhớ là lúc đó hai đứa cười nhiều lắm.
+
+            Tuổi mới, anh mong em ngủ ngon hơn, cười nhiều hơn và có thêm thời gian cho những điều em thích. Hôm nào mệt thì cứ nói với anh. Anh có thể chưa nghĩ ra lời nào hay ho ngay, nhưng anh có thể nghe em kể, ngồi cạnh em một lúc, rồi rủ em đi ăn món em thích.
+
+            Cảm ơn em vì đã ở bên anh. Hai đứa mình còn nhiều chỗ chưa đi, nhiều món chưa ăn và nhiều ảnh để chụp lắm. Ảnh nào anh chụp xấu thì cho anh chụp lại nha. Còn ảnh nào vợ cười, anh xin giữ hết.
+
+            Sinh nhật vui vẻ nhé, vợ yêu. Đọc tới đây rồi thì cho anh xin một cái ôm.
+
+            Thương em,
+            Anh
+          </p>
+          <p class="letter-text letter-typed" id="letter-typed" aria-hidden="true"></p>
+        </div>
+        <button type="button" class="btn-love step-next" id="btn-album" hidden>Xem ảnh của hai đứa <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="screen-album" class="screen" aria-labelledby="album-heading">
+      <div class="album-card">
+        <div class="album-header">
+          <h1 id="album-heading" tabindex="-1">Album <em>hai đứa</em></h1>
+          <p class="album-status" id="album-status" role="status">Đang tải ảnh…</p>
+        </div>
+        <ul class="photo-wall" id="photo-wall" aria-label="Ảnh kỷ niệm"></ul>
+        <button type="button" class="btn-love step-next" id="btn-surprise">Đến món quà cuối <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="screen-waiting" class="screen" aria-labelledby="waiting-heading">
+      <div class="gift-card">
+        <button type="button" class="gift-illustration gift-button" id="btn-knock" aria-label="Gõ nhẹ vào hộp quà">
+          <span class="gift-orbit" aria-hidden="true"></span>
+          <span class="gift-sparkle" aria-hidden="true">✧</span>
+          <span class="gift-sparkle small" aria-hidden="true">✦</span>
+          <span class="gift-peek" aria-hidden="true">♡</span>
+          <span class="present" aria-hidden="true"><i></i></span>
+        </button>
+        <h1 id="waiting-heading" tabindex="-1">Suỵt… <em>Còn một bất ngờ</em></h1>
+        <p class="wish">Trong lúc chờ, vợ thử gõ nhẹ vào chiếc hộp xem.</p>
+        <p class="status-text" id="wait-status" role="status">Cái hộp đang cố nhịn cười…</p>
+        <div class="gift-actions">
+          <button type="button" class="btn-love step-next" id="btn-preview-reveal" hidden>Xem thử bất ngờ <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn-soft" id="btn-test-signal" hidden>Chờ tín hiệu thật</button>
+          <button type="button" class="btn-soft" id="btn-back"><span aria-hidden="true">←</span> Xem lại album ảnh</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-unlocked" class="screen" aria-labelledby="unlocked-heading">
+      <div class="gift-card">
+        <div class="gift-illustration is-open" aria-hidden="true">
+          <span class="gift-sparkle">✧</span>
+          <span class="gift-sparkle small">✦</span>
+          <span class="present"><i></i></span>
+        </div>
+        <h1 id="unlocked-heading" tabindex="-1">Bất ngờ <em>đây rồi!</em></h1>
+        <p class="wish">Món quà này là của vợ. Còn cái ôm thì vợ thích nhận lúc nào cũng được.</p>
 
         <div class="gift-box">
-          <div class="gift-label">Món quà sinh nhật dành cho vợ</div>
-          <div class="gift-amount" id="u-amount">0 VNĐ</div>
-          <div class="gift-msg" id="u-msg"></div>
-          <div class="gift-ref" id="u-ref"></div>
+          <p class="gift-message">Sinh nhật vui vẻ nhé, vợ yêu! ♡</p>
         </div>
 
-        <button type="button" class="btn-love" id="btn-replay">Xem Lại Từ Đầu</button>
+        <button type="button" class="btn-love" id="btn-replay">Xem lại từ đầu <span aria-hidden="true">↺</span></button>
       </div>
     </section>
   </main>
 
   <script>
     // =========================================================================
-    // 1. DANH SÁCH 10 ẢNH KỶ NIỆM:
-    // Bạn có thể thay từng link hoặc đặt ảnh trong cùng thư mục GitHub Pages
-    // và ghi tên file trực tiếp (vd: src: "anh-01.jpg").
-    // Nút "Xem Bất Ngờ" chỉ xuất hiện khi vợ bấm tới ảnh số 10 (ảnh cuối).
+    // Ảnh minh họa chỉ hiện khi chưa có ảnh trong thư mục photos/.
     // =========================================================================
-    const USER_PHOTOS = [
-      {
-        src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
-        caption: "1/10 · Ngày đầu mình bên nhau, mọi thứ đều thật dịu dàng"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
-        caption: "2/10 · Cảm ơn vợ vì nụ cười luôn làm sáng bừng cả ngày"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1513275382520-66d2e4c7c48b?auto=format&fit=crop&w=900&q=80",
-        caption: "3/10 · Những buổi chiều bình yên cùng nhau đi dạo"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80",
-        caption: "4/10 · Từng khoảnh khắc nhỏ đều trở thành kỷ niệm đẹp"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
-        caption: "5/10 · Cảm ơn vợ vì luôn kiên nhẫn và thấu hiểu"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
-        caption: "6/10 · Hành trình xây dựng tổ ấm nhỏ ngập tràn yêu thương"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80",
-        caption: "7/10 · Những chuyến đi đáng nhớ lưu giữ bao niềm vui"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1501901609772-df0848060b33?auto=format&fit=crop&w=900&q=80",
-        caption: "8/10 · Dù bận rộn thế nào, về nhà có vợ là thấy bình yên"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80",
-        caption: "9/10 · Thêm một tuổi mới, chúc vợ luôn khỏe mạnh và rạng rỡ"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
-        caption: "10/10 · Tới tấm cuối rồi! Bấm Xem Bất Ngờ ngay nhé vợ yêu"
-      }
+    const SAMPLE_PHOTOS = [
+      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1501901609772-df0848060b33?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80"
     ];
 
-    // =========================================================================
-    // 2. NHẠC NỀN XUYÊN SUỐT
-    // Điền tên file mp3 nếu có (vd: "nhac-nen.mp3"), hoặc để "" để tự phát giai điệu
-    // piano dịu nhẹ bằng Web Audio.
-    // =========================================================================
-    const BACKGROUND_MUSIC_MP3 = "";
+    // Điền link trực tiếp tới tệp nhạc hoặc tên tệp trong dự án. Để trống để dùng giai điệu nhạc hộp.
+    const BACKGROUND_MUSIC_URL = "";
 
     const API_URL = "https://birthday-webhook-api-dhli.onrender.com/api/gift-status";
     const TARGET_MS = new Date("2026-12-15T00:00:00+07:00").getTime();
-
-    // Điền số tiền hiển thị cố định nếu muốn (vd: 5000000), hoặc để null để lấy từ API.
-    const CUSTOM_DISPLAY_AMOUNT = null;
+    // Đặt thành false khi gửi trang để mở thư theo giờ sinh nhật và dùng API thật.
+    const PREVIEW_MODE = true;
 
     // Nhạc nền xuyên suốt
     const musicController = (() => {
       let enabled = true;
       let audioCtx = null;
       let bgmInterval = null;
+      let bgmGain = null;
       let mp3Audio = null;
       let stepIndex = 0;
 
@@ -558,14 +173,34 @@
       const label = document.getElementById("music-label");
       const icon = document.getElementById("music-icon");
 
-      const notes = [
-        261.63, 329.63, 392.00, 523.25,
-        220.00, 261.63, 329.63, 440.00,
-        174.61, 220.00, 261.63, 349.23,
-        196.00, 246.94, 293.66, 392.00
+      const chords = {
+        D: [50, 57, 66],
+        Bm: [47, 54, 62],
+        A: [45, 52, 61],
+        G: [43, 50, 59],
+        Em: [40, 47, 55]
+      };
+      const song = [
+        { chord: "D", melody: [69, 74, 76] },
+        { chord: "Bm", melody: [78, 76, 74] },
+        { chord: "A", melody: [73, 76, 73] },
+        { chord: "A", melody: [71, 69, null] },
+        { chord: "G", melody: [67, 71, 74] },
+        { chord: "Em", melody: [76, 74, 71] },
+        { chord: "A", melody: [73, 76, 73] },
+        { chord: "D", melody: [74, null, 69] },
+        { chord: "Bm", melody: [78, 81, 78] },
+        { chord: "G", melody: [79, 78, 74] },
+        { chord: "D", melody: [76, 78, 74] },
+        { chord: "A", melody: [73, 69, null] },
+        { chord: "Em", melody: [71, 76, 79] },
+        { chord: "G", melody: [78, 74, 71] },
+        { chord: "A", melody: [73, 76, 73] },
+        { chord: "D", melody: [74, 66, null] }
       ];
 
       function updateUI() {
+        btn.setAttribute("aria-pressed", String(enabled));
         if (enabled) {
           btn.classList.remove("muted");
           label.textContent = "Nhạc: Bật";
@@ -577,47 +212,65 @@
         }
       }
 
-      function playSoftNote(freq) {
-        if (!audioCtx || audioCtx.state !== "running" || !enabled) return;
-        const now = audioCtx.currentTime;
+      function playSoftNote(pitch, volume, decay, delay = 0) {
+        const now = audioCtx.currentTime + delay;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.setValueAtTime(440 * 2 ** ((pitch - 69) / 12), now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.045, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(bgmGain);
         osc.start(now);
-        osc.stop(now + 1.4);
+        osc.stop(now + decay + 0.02);
+      }
+
+      function playMusicBeat() {
+        if (!enabled || audioCtx.state !== "running") return;
+        const beat = stepIndex % 3;
+        const { chord, melody } = song[Math.floor(stepIndex / 3)];
+        const [bass, fifth, third] = chords[chord];
+        if (beat === 0) {
+          playSoftNote(bass, 0.03, 0.62);
+        } else {
+          playSoftNote(fifth, 0.018, 0.35);
+          playSoftNote(third, 0.013, 0.32, 0.045);
+        }
+
+        const pitch = melody[beat];
+        if (pitch !== null) {
+          playSoftNote(pitch, 0.043, 0.75);
+          playSoftNote(pitch + 12, 0.012, 0.24);
+        }
+        stepIndex = (stepIndex + 1) % (song.length * 3);
       }
 
       function startSynthLoop() {
         if (!audioCtx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
           audioCtx = new AudioCtx();
+        }
+        if (!bgmGain) {
+          bgmGain = audioCtx.createGain();
+          bgmGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
         }
         if (!bgmInterval) {
-          playSoftNote(notes[stepIndex % notes.length]);
-          stepIndex++;
-          bgmInterval = setInterval(() => {
-            if (enabled) {
-              playSoftNote(notes[stepIndex % notes.length]);
-              stepIndex++;
-            }
-          }, 620);
+          playMusicBeat();
+          bgmInterval = setInterval(playMusicBeat, 430);
         }
       }
 
       function startMusic() {
         if (!enabled) return;
-        if (BACKGROUND_MUSIC_MP3) {
+        if (BACKGROUND_MUSIC_URL) {
           if (!mp3Audio) {
-            mp3Audio = new Audio(BACKGROUND_MUSIC_MP3);
+            mp3Audio = new Audio(BACKGROUND_MUSIC_URL);
             mp3Audio.loop = true;
             mp3Audio.volume = 0.45;
           }
@@ -630,8 +283,11 @@
       function setEnabled(nextState) {
         enabled = nextState;
         updateUI();
+        if (bgmGain) bgmGain.gain.setTargetAtTime(enabled ? 1 : 0, audioCtx.currentTime, 0.02);
         if (!enabled) {
           if (mp3Audio) mp3Audio.pause();
+          clearInterval(bgmInterval);
+          bgmInterval = null;
         } else {
           startMusic();
         }
@@ -654,10 +310,11 @@
       });
 
       return {
-        playTingChord() {
+        playCelebrationChord() {
           if (!enabled) return;
           if (!audioCtx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
             audioCtx = new AudioCtx();
           }
           if (audioCtx.state === "suspended") {
@@ -682,144 +339,189 @@
       };
     })();
 
-    // Tim & ánh sáng bay nhẹ trên nền sáng
-    (function spawnHearts() {
-      const layer = document.getElementById("hearts-layer");
-      const glyphs = ["♡", "♥", "✦", "♡"];
-      for (let i = 0; i < 14; i++) {
-        const span = document.createElement("span");
-        span.className = "floating-heart";
-        span.textContent = glyphs[i % glyphs.length];
-        span.style.left = `${(i * 7.2 + Math.random() * 4) % 96}%`;
-        span.style.fontSize = `${13 + (i % 4) * 4}px`;
-        span.style.setProperty("--dur", `${8.5 + (i % 5) * 1.8}s`);
-        span.style.setProperty("--delay", `${-(i * 1.3)}s`);
-        span.style.setProperty("--sway", `${(i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 7)}px`);
-        span.style.setProperty("--max-op", `${0.22 + (i % 3) * 0.1}`);
-        layer.appendChild(span);
-      }
-    })();
+    const openLetterButton = document.getElementById("btn-letter");
+    const openAlbumButton = document.getElementById("btn-album");
+    const previewRevealButton = document.getElementById("btn-preview-reveal");
+    const testSignalButton = document.getElementById("btn-test-signal");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let birthdayStarted = false;
 
-    // Album 10 ảnh: bấm xem qua từng ảnh có animation, tới ảnh cuối mới hiện nút Xem Bất Ngờ
-    const galleryBox = document.getElementById("gallery-box");
-    const captionEl = document.getElementById("gallery-caption");
-    const dotsWrap = document.getElementById("dots");
-    const counterEl = document.getElementById("photo-counter");
-    const tipEl = document.getElementById("photo-tip");
-    const btnNextPhoto = document.getElementById("btn-next-photo");
-    const surpriseWrap = document.getElementById("surprise-wrap");
-
-    let currentIdx = 0;
-    let maxVisitedIdx = 0;
-
-    const slideImgs = USER_PHOTOS.map((item, idx) => {
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.caption || `Ảnh ${idx + 1}`;
-      galleryBox.insertBefore(img, captionEl);
-
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dotsWrap.appendChild(dot);
-      return img;
-    });
-
-    const dotEls = Array.from(dotsWrap.querySelectorAll(".dot"));
-
-    function renderPhoto(index) {
-      const total = slideImgs.length;
-      if (!total) return;
-
-      currentIdx = Math.max(0, Math.min(index, total - 1));
-      if (currentIdx > maxVisitedIdx) {
-        maxVisitedIdx = currentIdx;
-      }
-
-      slideImgs.forEach((img, i) => {
-        img.classList.remove("active");
-        if (i === currentIdx) {
-          void img.offsetWidth;
-          img.classList.add("active");
-        }
-      });
-
-      dotEls.forEach((d, i) => {
-        d.classList.toggle("active", i === currentIdx);
-        d.classList.toggle("visited", i <= maxVisitedIdx && i !== currentIdx);
-      });
-
-      counterEl.textContent = `Ảnh ${currentIdx + 1} / ${total}`;
-      captionEl.textContent = USER_PHOTOS[currentIdx]?.caption || "";
-
-      const isLastPhoto = currentIdx === total - 1;
-      if (isLastPhoto) {
-        surpriseWrap.classList.add("visible");
-        btnNextPhoto.textContent = "Xem lại từ ảnh đầu ↺";
-        tipEl.textContent = "Đã xem hết 10 ảnh kỷ niệm!";
-      } else {
-        surpriseWrap.classList.remove("visible");
-        btnNextPhoto.textContent = `Ảnh tiếp theo (${currentIdx + 2}/${total}) →`;
-        tipEl.textContent = `Còn ${total - 1 - currentIdx} ảnh nữa tới nút bất ngờ`;
-      }
+    if (PREVIEW_MODE) {
+      document.getElementById("birthday-ready").textContent = "Đang xem thử. Bạn có thể mở thư ngay.";
+      openLetterButton.hidden = false;
+      previewRevealButton.hidden = false;
+      testSignalButton.hidden = false;
     }
 
-    function goNextPhoto() {
-      const total = slideImgs.length;
-      if (!total) return;
-      if (currentIdx < total - 1) {
-        renderPhoto(currentIdx + 1);
-      } else {
-        renderPhoto(0);
-      }
-    }
-
-    galleryBox.addEventListener("click", goNextPhoto);
-    btnNextPhoto.addEventListener("click", goNextPhoto);
-    renderPhoto(0);
-
-    // Đếm ngược tới 15/12/2026
     function tickCountdown() {
-      const diff = Math.max(0, TARGET_MS - Date.now());
-      document.getElementById("cd-d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("cd-h").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-      document.getElementById("cd-m").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      document.getElementById("cd-s").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      const remaining = TARGET_MS - Date.now();
+      const seconds = Math.max(0, Math.ceil(remaining / 1000));
+      document.getElementById("cd-d").textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+      document.getElementById("cd-h").textContent = String(Math.floor(seconds / 3600) % 24).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor(seconds / 60) % 60).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(seconds % 60).padStart(2, "0");
+
+      if (remaining <= 0 && !birthdayStarted) {
+        birthdayStarted = true;
+        document.getElementById("countdown-title").textContent = "Mừng sinh nhật,";
+        document.getElementById("countdown-accent").textContent = "vợ yêu!";
+        if (!PREVIEW_MODE) document.getElementById("birthday-ready").textContent = "Mở thư anh viết cho vợ nhé.";
+        openLetterButton.hidden = false;
+      }
     }
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
-    // Chuyển màn hình & Polling API
+    const letterText = document.getElementById("letter-text");
+    const typedText = document.getElementById("letter-typed");
+    const letter = letterText.textContent.trim().split("\n").map((line) => line.trim()).join("\n");
+    letterText.textContent = letter;
+    let letterFrame = null;
+
+    function writeLetter() {
+      const glyphs = typeof Intl.Segmenter === "function"
+        ? Array.from(new Intl.Segmenter("vi", { granularity: "grapheme" }).segment(letter), ({ segment }) => segment)
+        : Array.from(letter.normalize("NFC"));
+      const delay = Math.min(31, 14000 / Math.max(1, glyphs.length));
+      const startedAt = performance.now();
+      openAlbumButton.hidden = !PREVIEW_MODE;
+      typedText.textContent = "";
+      typedText.classList.add("is-typing");
+
+      function writeFrame(now) {
+        const count = reducedMotion.matches ? glyphs.length : Math.floor((now - startedAt) / delay);
+        typedText.textContent = glyphs.slice(0, count).join("");
+        if (count < glyphs.length) {
+          letterFrame = requestAnimationFrame(writeFrame);
+        } else {
+          letterFrame = null;
+          typedText.classList.remove("is-typing");
+          openAlbumButton.hidden = false;
+        }
+      }
+      writeFrame(startedAt);
+    }
+
+    const photoDirectory = new URL("photos/", document.baseURI);
+    const imageExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
+    const photoWall = document.getElementById("photo-wall");
+    const albumStatus = document.getElementById("album-status");
+    let albumRequest = 0;
+
+    async function loadPhotoPaths() {
+      const options = { cache: "no-cache" };
+      try {
+        const response = await fetch(new URL("catalog.json", photoDirectory), options);
+        if (response.ok) {
+          const filenames = await response.json();
+          if (Array.isArray(filenames)) {
+            return filenames
+              .filter((name) => typeof name === "string" && !/[\\/]/.test(name) && imageExtension.test(name))
+              .map((name) => new URL(encodeURIComponent(name), photoDirectory).href);
+          }
+        }
+      } catch {
+        // Khi chạy thử cục bộ, catalog.json chưa được Jekyll tạo.
+      }
+
+      try {
+        const response = await fetch(photoDirectory, options);
+        if (!response.ok) return [];
+        const listing = new DOMParser().parseFromString(await response.text(), "text/html");
+        const urls = Array.from(listing.querySelectorAll("a[href]"), (link) => new URL(link.getAttribute("href"), photoDirectory));
+        return [...new Set(urls
+          .filter((url) => url.origin === photoDirectory.origin &&
+            url.pathname.slice(0, url.pathname.lastIndexOf("/") + 1) === photoDirectory.pathname &&
+            imageExtension.test(url.pathname))
+          .map((url) => url.href))];
+      } catch {
+        return [];
+      }
+    }
+
+    async function showPhotos() {
+      const request = ++albumRequest;
+      photoWall.replaceChildren();
+      albumStatus.hidden = false;
+      albumStatus.textContent = "Đang tải ảnh…";
+      const paths = await loadPhotoPaths();
+      if (request !== albumRequest) return;
+
+      const photos = paths.length ? paths : [...SAMPLE_PHOTOS];
+      for (let i = photos.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [photos[i], photos[j]] = [photos[j], photos[i]];
+      }
+
+      photoWall.replaceChildren(...photos.map((src, index) => {
+        const tile = document.createElement("li");
+        tile.className = "photo-tile";
+        tile.style.setProperty("--photo-delay", `${Math.min(index, 7) * 55}ms`);
+
+        const img = document.createElement("img");
+        img.alt = `Ảnh kỷ niệm ${index + 1}`;
+        img.loading = index < 8 ? "eager" : "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => {
+          tile.textContent = "Ảnh chưa tải được";
+        });
+        img.src = src;
+        tile.append(img);
+        return tile;
+      }));
+
+      albumStatus.textContent = paths.length ? "" : "Ảnh minh họa";
+      albumStatus.hidden = paths.length > 0;
+    }
+
+    // Màn hình xác nhận quà là trạng thái đã nhận trong bước 4.
     const screens = {
       intro: document.getElementById("screen-intro"),
+      letter: document.getElementById("screen-letter"),
+      album: document.getElementById("screen-album"),
       waiting: document.getElementById("screen-waiting"),
       unlocked: document.getElementById("screen-unlocked")
     };
-    const topPill = document.getElementById("top-pill");
+    const steps = { intro: 1, letter: 2, album: 3, waiting: 4, unlocked: 4 };
+    let currentScreen = "intro";
 
     let pollTimer = null;
     let celebrated = false;
+    const fireworksCanvas = document.getElementById("fx");
+    let fireworksFrame = null;
+    const knockButton = document.getElementById("btn-knock");
+    const waitStatus = document.getElementById("wait-status");
+    const waitingNotes = [
+      waitStatus.textContent,
+      "Hình như trong hộp có giấu một cái ôm!",
+      "Cái hộp nhờ anh nhắn: hôm nay vợ vẫn xinh nhất.",
+      "Anh bảo hộp giữ bí mật. Hộp gật đầu mà vẫn nhảy tưng tưng."
+    ];
+    let knockCount = 0;
 
     function go(name) {
-      Object.values(screens).forEach((s) => s.classList.remove("active"));
+      screens[currentScreen].classList.remove("active");
+      currentScreen = name;
       screens[name].classList.add("active");
-      topPill.textContent = name === "unlocked" ? "Bất Ngờ Đã Tới" : "15 · 12 · 2026";
-    }
-
-    function formatVND(n) {
-      return new Intl.NumberFormat("vi-VN").format(Number(n || 0)) + " VNĐ";
+      document.body.dataset.screen = name;
+      document.getElementById("step-counter").textContent = `Bước ${steps[name]} / 4`;
+      screens[name].querySelector("h1").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
 
     function playFireworks() {
       if (celebrated) return;
       celebrated = true;
-      musicController.playTingChord();
+      musicController.playCelebrationChord();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const canvas = document.getElementById("fx");
+      const canvas = fireworksCanvas;
       const c = canvas.getContext("2d");
+      if (!c) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       const particles = [];
-      const colors = ["#e85d8a", "#ffb703", "#ff8fab", "#fb8500", "#ff4d6d"];
+      const colors = ["#a03e5a", "#cf8852", "#ee9eb1", "#dec18b", "#c45b76"];
 
       for (let b = 0; b < 5; b++) {
         const cx = canvas.width * (0.2 + Math.random() * 0.6);
@@ -856,56 +558,101 @@
           c.arc(p.x, p.y, 3.4, 0, Math.PI * 2);
           c.fill();
         }
-        if (particles.length > 0) requestAnimationFrame(step);
+        fireworksFrame = particles.length > 0 ? requestAnimationFrame(step) : null;
       }
-      requestAnimationFrame(step);
+      fireworksFrame = requestAnimationFrame(step);
     }
 
-    function openGiftScreen(data) {
+    function openGiftScreen() {
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;
       }
-      const shownValue = CUSTOM_DISPLAY_AMOUNT !== null ? CUSTOM_DISPLAY_AMOUNT : data.amount;
-      document.getElementById("u-amount").textContent = formatVND(shownValue);
-      document.getElementById("u-msg").textContent = data.content
-        ? `Lời nhắn kèm quà: ${data.content}`
-        : "Món quà sinh nhật ấm áp gửi tặng vợ yêu";
-      document.getElementById("u-ref").textContent = data.referenceCode
-        ? `Mã xác nhận: ${data.referenceCode}`
-        : "";
       go("unlocked");
       playFireworks();
     }
 
     async function pollStatus() {
-      const sub = document.getElementById("wait-status");
+      const requestTimer = pollTimer;
       try {
         const res = await fetch(API_URL, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
-        sub.textContent = "Màn hình đang sẵn sàng đón bất ngờ...";
-        if (data.unlocked) openGiftScreen(data);
+        if (requestTimer === pollTimer && data.unlocked) openGiftScreen();
       } catch (_) {
-        sub.textContent = "Đang kết nối nhẹ nhàng...";
+        // Lần kiểm tra tiếp theo vẫn tự chạy nếu kết nối gián đoạn.
       }
     }
 
-    document.getElementById("btn-surprise").addEventListener("click", () => {
-      celebrated = false;
-      go("waiting");
-      if (pollTimer) clearInterval(pollTimer);
-      pollStatus();
+    function startGiftPolling() {
+      if (pollTimer !== null) return;
       pollTimer = setInterval(pollStatus, 2000);
+      pollStatus();
+    }
+
+    openLetterButton.addEventListener("click", () => {
+      if (currentScreen !== "intro" || (!PREVIEW_MODE && Date.now() < TARGET_MS)) return;
+      go("letter");
+      writeLetter();
+    });
+
+    openAlbumButton.addEventListener("click", () => {
+      if (currentScreen !== "letter" || openAlbumButton.hidden) return;
+      if (letterFrame !== null) {
+        cancelAnimationFrame(letterFrame);
+        letterFrame = null;
+      }
+      go("album");
+      showPhotos();
+    });
+
+    document.getElementById("btn-surprise").addEventListener("click", () => {
+      if (currentScreen !== "album") return;
+      celebrated = false;
+      knockCount = 0;
+      waitStatus.textContent = waitingNotes[knockCount];
+      testSignalButton.disabled = false;
+      testSignalButton.textContent = "Chờ tín hiệu thật";
+      go("waiting");
+      if (!PREVIEW_MODE) startGiftPolling();
+    });
+
+    knockButton.addEventListener("click", () => {
+      knockCount = (knockCount + 1) % waitingNotes.length;
+      waitStatus.textContent = waitingNotes[knockCount];
+      if (reducedMotion.matches) return;
+      knockButton.animate([
+        { transform: "translateY(0) rotate(0)" },
+        { transform: "translateY(-10px) rotate(-7deg)" },
+        { transform: "translateY(-5px) rotate(6deg)" },
+        { transform: "translateY(0) rotate(0)" }
+      ], { duration: 500, easing: "ease-out" });
+    });
+
+    previewRevealButton.addEventListener("click", () => {
+      if (!PREVIEW_MODE || currentScreen !== "waiting") return;
+      openGiftScreen();
+    });
+
+    testSignalButton.addEventListener("click", () => {
+      if (!PREVIEW_MODE || currentScreen !== "waiting" || pollTimer !== null) return;
+      testSignalButton.disabled = true;
+      testSignalButton.textContent = "Đang chờ tín hiệu…";
+      startGiftPolling();
     });
 
     document.getElementById("btn-back").addEventListener("click", () => {
       if (pollTimer) clearInterval(pollTimer);
-      go("intro");
+      pollTimer = null;
+      go("album");
     });
 
     document.getElementById("btn-replay").addEventListener("click", () => {
-      renderPhoto(0);
+      if (fireworksFrame !== null) {
+        cancelAnimationFrame(fireworksFrame);
+        fireworksFrame = null;
+        fireworksCanvas.getContext("2d").clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      }
       go("intro");
     });
   </script>

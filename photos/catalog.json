@@ -1,0 +1,18 @@
+---
+layout: null
+---
+[
+{%- assign extensions = '.avif,.gif,.jpeg,.jpg,.png,.webp' | split: ',' -%}
+{%- assign separator = '' -%}
+{%- for file in site.static_files -%}
+  {%- assign prefix = file.path | slice: 0, 8 -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- assign name = file.path | remove_first: '/photos/' -%}
+  {%- if prefix == '/photos/' and extensions contains extension -%}
+    {%- unless name contains '/' -%}
+      {{- separator -}}{{- file.name | jsonify -}}
+      {%- assign separator = ',' -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+]
