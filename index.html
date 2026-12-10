@@ -119,19 +119,25 @@
     </section>
 
     <section id="screen-unlocked" class="screen" aria-labelledby="unlocked-heading">
-      <div class="gift-card">
-        <div class="gift-illustration is-open" aria-hidden="true">
-          <span class="gift-sparkle">✧</span>
-          <span class="gift-sparkle small">✦</span>
-          <span class="present"><i></i></span>
-        </div>
-        <h1 id="unlocked-heading" tabindex="-1">Bất ngờ <em>đây rồi!</em></h1>
-        <p class="wish">Món quà này là của vợ. Còn cái ôm thì vợ thích nhận lúc nào cũng được.</p>
-
-        <div class="gift-box">
-          <p class="gift-message">Sinh nhật vui vẻ nhé, vợ yêu! ♡</p>
+      <div class="gift-card celebration-card" id="celebration-card">
+        <div class="balance-notice" role="status" aria-atomic="true">
+          <span class="balance-icon" aria-hidden="true">↗</span>
+          <div>
+            <strong id="balance-title">Biến động số dư</strong>
+            <p id="balance-detail">Đã nhận quà sinh nhật</p>
+          </div>
+          <strong class="balance-amount" id="balance-amount" hidden></strong>
         </div>
 
+        <div class="celebration-layout">
+          <div class="celebration-copy">
+            <h1 id="unlocked-heading" tabindex="-1"><span>Giao dịch hoàn tất:</span> <em>Gửi trọn yêu thương <small>(và cả ngân lượng) ❤️</small></em></h1>
+            <p class="celebration-message">Chúc mừng sinh nhật người phụ nữ quyền lực nhất nhà! Một chút "tinh thần" đã được chuyển thẳng vào tài khoản của vợ. Tuổi mới chúc em luôn rạng rỡ, hạnh phúc và mãi là bầu trời bình yên của hai bố con cả nhà mình nhé!</p>
+          </div>
+          <figure class="celebration-photo" id="celebration-photo" hidden>
+            <img id="birthday-child" alt="Nụ cười của con gửi tặng mẹ" decoding="async" />
+          </figure>
+        </div>
         <button type="button" class="btn-love" id="btn-replay">Xem lại từ đầu <span aria-hidden="true">↺</span></button>
       </div>
     </section>
@@ -489,6 +495,13 @@
     let celebrated = false;
     const fireworksCanvas = document.getElementById("fx");
     let fireworksFrame = null;
+    const celebrationCard = document.getElementById("celebration-card");
+    const celebrationPhoto = document.getElementById("celebration-photo");
+    const childPhoto = document.getElementById("birthday-child");
+    const balanceTitle = document.getElementById("balance-title");
+    const balanceDetail = document.getElementById("balance-detail");
+    const balanceAmount = document.getElementById("balance-amount");
+    const formatVnd = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
     const knockButton = document.getElementById("btn-knock");
     const waitStatus = document.getElementById("wait-status");
     const waitingNotes = [
@@ -498,6 +511,11 @@
       "Anh bảo hộp giữ bí mật. Hộp gật đầu mà vẫn nhảy tưng tưng."
     ];
     let knockCount = 0;
+
+    childPhoto.addEventListener("load", () => {
+      celebrationPhoto.hidden = false;
+      celebrationCard.classList.add("has-photo");
+    });
 
     function go(name) {
       screens[currentScreen].classList.remove("active");
@@ -513,61 +531,109 @@
       if (celebrated) return;
       celebrated = true;
       musicController.playCelebrationChord();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (reducedMotion.matches) return;
 
       const canvas = fireworksCanvas;
       const c = canvas.getContext("2d");
       if (!c) return;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const particles = [];
-      const colors = ["#a03e5a", "#cf8852", "#ee9eb1", "#dec18b", "#c45b76"];
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      c.setTransform(scale, 0, 0, scale, 0, 0);
+      c.textAlign = "center";
+      c.textBaseline = "middle";
 
-      for (let b = 0; b < 5; b++) {
-        const cx = canvas.width * (0.2 + Math.random() * 0.6);
-        const cy = canvas.height * (0.16 + Math.random() * 0.34);
-        for (let i = 0; i < 30; i++) {
-          const ang = (Math.PI * 2 * i) / 30;
-          const spd = 1.8 + Math.random() * 3.4;
+      const particles = [];
+      const colors = ["#a03e5a", "#ed83a5", "#cf8852", "#c45b76"];
+      const bursts = [[.15, .32], [.85, .26], [.52, .14]];
+      bursts.forEach(([x, y], burst) => {
+        for (let i = 0; i < 18; i++) {
+          const angle = Math.PI * 2 * i / 18;
+          const speed = 76 + Math.random() * 120;
           particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            alpha: 1,
+            symbol: "♥",
+            x: width * x,
+            y: height * y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 90,
+            spin: (Math.random() - .5) * 2.4,
+            size: 10 + Math.random() * 14,
+            delay: burst * .19,
+            life: 1.3 + Math.random() * .65,
             color: colors[i % colors.length]
           });
         }
+      });
+
+      for (let i = 0; i < 26; i++) {
+        particles.push({
+          symbol: "❄",
+          x: Math.random() * width,
+          y: Math.random() * height * .48 - 28,
+          vx: (Math.random() - .5) * 32,
+          vy: 24 + Math.random() * 48,
+          gravity: 10,
+          spin: (Math.random() - .5) * 2,
+          size: 10 + Math.random() * 11,
+          delay: Math.random() * .7,
+          life: 1.95 + Math.random() * .7,
+          color: i % 2 ? "#697cb5" : "#9677b8"
+        });
       }
 
-      function step() {
-        c.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.05;
-          p.alpha -= 0.014;
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-          c.globalAlpha = p.alpha;
-          c.fillStyle = p.color;
-          c.beginPath();
-          c.arc(p.x, p.y, 3.4, 0, Math.PI * 2);
-          c.fill();
+      const startedAt = performance.now();
+      const duration = Math.max(...particles.map(({ delay, life }) => delay + life));
+      function step(now) {
+        c.clearRect(0, 0, width, height);
+        const elapsed = (now - startedAt) / 1000;
+        if (elapsed >= duration || reducedMotion.matches) {
+          fireworksFrame = null;
+          return;
         }
-        fireworksFrame = particles.length > 0 ? requestAnimationFrame(step) : null;
+
+        for (const p of particles) {
+          const age = elapsed - p.delay;
+          if (age < 0 || age >= p.life) continue;
+          c.save();
+          c.translate(p.x + p.vx * age, p.y + p.vy * age + .5 * p.gravity * age ** 2);
+          c.rotate(p.spin * age);
+          c.globalAlpha = Math.min(1, age * 12, (p.life - age) * 1.7);
+          c.fillStyle = p.color;
+          c.font = `${p.size}px "Segoe UI Symbol", sans-serif`;
+          c.fillText(p.symbol, 0, 0);
+          c.restore();
+        }
+        fireworksFrame = requestAnimationFrame(step);
       }
       fireworksFrame = requestAnimationFrame(step);
     }
 
-    function openGiftScreen() {
+    function stopFireworks() {
+      if (fireworksFrame === null) return;
+      cancelAnimationFrame(fireworksFrame);
+      fireworksFrame = null;
+      fireworksCanvas.getContext("2d").clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+    }
+
+    window.addEventListener("resize", stopFireworks);
+
+    function openGiftScreen(data) {
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;
       }
+
+      const amount = data ? Number(data.amount) : 1000000;
+      const hasAmount = Number.isFinite(amount) && amount > 0;
+      balanceTitle.textContent = data ? "Biến động số dư" : "Biến động số dư · Xem thử";
+      balanceDetail.textContent = data ? "Đã nhận quà sinh nhật" : "Khoản quà minh họa";
+      balanceAmount.textContent = hasAmount ? `+${formatVnd.format(amount)}` : "";
+      balanceAmount.hidden = !hasAmount;
+      if (!childPhoto.hasAttribute("src")) childPhoto.src = "birthday-child.jpg";
+
       go("unlocked");
       playFireworks();
     }
@@ -578,7 +644,7 @@
         const res = await fetch(API_URL, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
-        if (requestTimer === pollTimer && data.unlocked) openGiftScreen();
+        if (requestTimer === pollTimer && data.unlocked) openGiftScreen(data);
       } catch (_) {
         // Lần kiểm tra tiếp theo vẫn tự chạy nếu kết nối gián đoạn.
       }
@@ -648,11 +714,7 @@
     });
 
     document.getElementById("btn-replay").addEventListener("click", () => {
-      if (fireworksFrame !== null) {
-        cancelAnimationFrame(fireworksFrame);
-        fireworksFrame = null;
-        fireworksCanvas.getContext("2d").clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
-      }
+      stopFireworks();
       go("intro");
     });
   </script>

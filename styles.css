@@ -472,10 +472,6 @@ button:active { transform: scale(.98); }
 .present i::after { left: 0; transform-origin: bottom left; transform: scaleX(-1) rotate(22deg); }
 .gift-sparkle { top: 21%; right: 12%; font-size: 1.65rem; animation: twinkle 2.5s ease-in-out infinite; }
 .gift-sparkle.small { top: 42%; left: 10%; right: auto; font-size: 1rem; animation-delay: -.8s; }
-.gift-illustration.is-open .present { animation: none; }
-.gift-illustration.is-open .present::before { transform: translate(-10px, -23px) rotate(-15deg); animation: open-lid .75s var(--ease-out) both; }
-.gift-illustration.is-open .present i { transform: translate(-10px, -23px) rotate(-15deg); animation: open-lid .75s var(--ease-out) both; }
-
 .status-text { min-height: 2.5em; margin-top: 17px; color: var(--rose-dark); font-size: .8rem; font-weight: 700; }
 .status-text::before {
   content: "✧";
@@ -484,17 +480,76 @@ button:active { transform: scale(.98); }
   animation: twinkle 2.5s ease-in-out infinite;
 }
 
-.gift-box {
-  margin-block: 21px 19px;
-  padding: 21px 15px;
-  overflow-wrap: anywhere;
-  border: 1px solid #e9cdb6;
-  border-radius: 19px;
-  background: linear-gradient(145deg, #fff5e4, #fce5e7);
-  animation: screen-reveal .65s .12s var(--ease-out) both;
+.celebration-card {
+  width: min(100%, 740px);
+  background: radial-gradient(ellipse at top right, #f8dae4, transparent 60%), var(--paper);
 }
 
-.gift-message { font: italic 600 clamp(1.6rem, 4.5vw, 2.2rem)/1.16 var(--display); color: var(--rose-dark); }
+.celebration-card.has-photo { width: min(100%, 960px); }
+.balance-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(7px, 2.5vw, 14px);
+  margin: 0 auto clamp(25px, 5vw, 42px);
+  padding: 12px clamp(10px, 2.5vw, 18px);
+  border: 1px solid #d0e6d6;
+  border-radius: 17px;
+  background: #f5fbf4;
+  box-shadow: 0 8px 20px #26493815;
+  color: #25533a;
+  text-align: left;
+  font-size: clamp(.72rem, 2.9vw, .98rem);
+  animation: notice-arrive .68s var(--ease-out) both;
+}
+
+.balance-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 8vw, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dff0e0;
+  font-size: 1.15rem;
+}
+
+.balance-notice p { margin-top: 3px; color: #42624b; font-size: .86em; }
+.balance-amount { max-width: 14ch; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.celebration-layout { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 42px); }
+.celebration-copy { flex: 1; min-width: 0; }
+.has-photo .celebration-copy { text-align: left; }
+.celebration-card h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); }
+.celebration-card h1 > span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font: 700 clamp(.84rem, 2.5vw, 1rem)/1.4 var(--body);
+  letter-spacing: .035em;
+}
+
+.celebration-card h1 small { display: block; margin-top: .2em; font-size: .56em; letter-spacing: -.02em; }
+.celebration-message {
+  max-width: 52ch;
+  margin: 22px auto 0;
+  color: var(--ink);
+  font-size: clamp(.93rem, 2.5vw, 1.06rem);
+  line-height: 1.72;
+}
+
+.celebration-photo {
+  flex: 0 1 34%;
+  max-width: 258px;
+  margin: 0;
+  padding: 7px 7px 14px;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 10px 26px #5f31442e;
+  transform: rotate(3deg);
+  animation: portrait-arrive .62s var(--ease-out) both;
+}
+
+.celebration-photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 7px; }
+.celebration-card .btn-love { max-width: 280px; margin-top: 29px; }
 
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
@@ -525,9 +580,14 @@ button:active { transform: scale(.98); }
   50% { opacity: .45; transform: scale(.8); }
 }
 
-@keyframes open-lid {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to { transform: translate(-10px, -23px) rotate(-15deg); }
+@keyframes notice-arrive {
+  from { opacity: 0; transform: translateY(-17px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes portrait-arrive {
+  from { opacity: 0; transform: translateY(12px) rotate(-3deg); }
+  to { opacity: 1; transform: translateY(0) rotate(3deg); }
 }
 
 @media (max-width: 860px) {
@@ -555,6 +615,9 @@ button:active { transform: scale(.98); }
   .heart-scene { width: 100%; max-height: 230px; min-height: 158px; }
   .fallback-heart { transform: translateY(-8px) rotate(-9deg); }
   .countdown-block { padding-top: 12px; }
+  .celebration-layout { flex-direction: column; }
+  .has-photo .celebration-copy { text-align: center; }
+  .celebration-photo { flex: none; width: min(63%, 220px); }
 }
 
 @media (max-width: 360px) {
