@@ -108,11 +108,9 @@
           <span class="present" aria-hidden="true"><i></i></span>
         </button>
         <h1 id="waiting-heading" tabindex="-1">Suỵt… <em>Còn một bất ngờ</em></h1>
-        <p class="wish">Trong lúc chờ, vợ thử gõ nhẹ vào chiếc hộp xem.</p>
+        <p class="wish">Đang chờ chuyển khoản. Vợ thử gõ nhẹ vào chiếc hộp nhé.</p>
         <p class="status-text" id="wait-status" role="status">Cái hộp đang cố nhịn cười…</p>
         <div class="gift-actions">
-          <button type="button" class="btn-love step-next" id="btn-preview-reveal" hidden>Xem thử bất ngờ <span aria-hidden="true">→</span></button>
-          <button type="button" class="btn-soft" id="btn-test-signal" hidden>Chờ tín hiệu thật</button>
           <button type="button" class="btn-soft" id="btn-back"><span aria-hidden="true">←</span> Xem lại album ảnh</button>
         </div>
       </div>
@@ -123,8 +121,8 @@
         <div class="balance-notice" role="status" aria-atomic="true">
           <span class="balance-icon" aria-hidden="true">↗</span>
           <div>
-            <strong id="balance-title">Biến động số dư</strong>
-            <p id="balance-detail">Đã nhận quà sinh nhật</p>
+            <strong>Biến động số dư</strong>
+            <p>Đã nhận quà sinh nhật</p>
           </div>
           <strong class="balance-amount" id="balance-amount" hidden></strong>
         </div>
@@ -164,7 +162,7 @@
     const API_URL = "https://birthday-webhook-api-dhli.onrender.com/api/gift-status";
     const GIFT_DISPLAY_AMOUNT = 10_000_000;
     const TARGET_MS = new Date("2026-12-15T00:00:00+07:00").getTime();
-    // Đặt thành false khi gửi trang để mở thư theo giờ sinh nhật và dùng API thật.
+    // Đặt thành false để mở thư theo giờ sinh nhật.
     const PREVIEW_MODE = true;
 
     // Nhạc nền xuyên suốt
@@ -348,16 +346,12 @@
 
     const openLetterButton = document.getElementById("btn-letter");
     const openAlbumButton = document.getElementById("btn-album");
-    const previewRevealButton = document.getElementById("btn-preview-reveal");
-    const testSignalButton = document.getElementById("btn-test-signal");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let birthdayStarted = false;
 
     if (PREVIEW_MODE) {
       document.getElementById("birthday-ready").textContent = "Đang xem thử. Bạn có thể mở thư ngay.";
       openLetterButton.hidden = false;
-      previewRevealButton.hidden = false;
-      testSignalButton.hidden = false;
     }
 
     function tickCountdown() {
@@ -499,8 +493,6 @@
     const celebrationCard = document.getElementById("celebration-card");
     const celebrationPhoto = document.getElementById("celebration-photo");
     const childPhoto = document.getElementById("birthday-child");
-    const balanceTitle = document.getElementById("balance-title");
-    const balanceDetail = document.getElementById("balance-detail");
     const balanceAmount = document.getElementById("balance-amount");
     const formatVnd = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
     const knockButton = document.getElementById("btn-knock");
@@ -621,16 +613,13 @@
 
     window.addEventListener("resize", stopFireworks);
 
-    function openGiftScreen(isPreview = false) {
+    function openGiftScreen() {
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;
       }
 
-      const amount = isPreview ? 1000000 : GIFT_DISPLAY_AMOUNT;
-      balanceTitle.textContent = isPreview ? "Biến động số dư · Xem thử" : "Biến động số dư";
-      balanceDetail.textContent = isPreview ? "Khoản quà minh họa" : "Đã nhận quà sinh nhật";
-      balanceAmount.textContent = `+${formatVnd.format(amount)}`;
+      balanceAmount.textContent = `+${formatVnd.format(GIFT_DISPLAY_AMOUNT)}`;
       balanceAmount.hidden = false;
       if (!childPhoto.hasAttribute("src")) childPhoto.src = "birthday-child.jpg";
 
@@ -677,10 +666,8 @@
       celebrated = false;
       knockCount = 0;
       waitStatus.textContent = waitingNotes[knockCount];
-      testSignalButton.disabled = false;
-      testSignalButton.textContent = "Chờ tín hiệu thật";
       go("waiting");
-      if (!PREVIEW_MODE) startGiftPolling();
+      startGiftPolling();
     });
 
     knockButton.addEventListener("click", () => {
@@ -693,18 +680,6 @@
         { transform: "translateY(-5px) rotate(6deg)" },
         { transform: "translateY(0) rotate(0)" }
       ], { duration: 500, easing: "ease-out" });
-    });
-
-    previewRevealButton.addEventListener("click", () => {
-      if (!PREVIEW_MODE || currentScreen !== "waiting") return;
-      openGiftScreen(true);
-    });
-
-    testSignalButton.addEventListener("click", () => {
-      if (!PREVIEW_MODE || currentScreen !== "waiting" || pollTimer !== null) return;
-      testSignalButton.disabled = true;
-      testSignalButton.textContent = "Đang chờ tín hiệu…";
-      startGiftPolling();
     });
 
     document.getElementById("btn-back").addEventListener("click", () => {

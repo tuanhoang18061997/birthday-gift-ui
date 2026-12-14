@@ -385,8 +385,6 @@ button:active { transform: scale(.98); }
 .gift-card h1 em { white-space: normal; }
 .gift-card .wish { margin: 16px auto 0; }
 .gift-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 23px; }
-.gift-actions .step-next { margin-top: 0; }
-.gift-actions button:disabled { cursor: default; opacity: .65; }
 
 .gift-illustration {
   position: relative;
