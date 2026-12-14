@@ -162,6 +162,7 @@
     const BACKGROUND_MUSIC_URL = "";
 
     const API_URL = "https://birthday-webhook-api-dhli.onrender.com/api/gift-status";
+    const GIFT_DISPLAY_AMOUNT = 10_000_000;
     const TARGET_MS = new Date("2026-12-15T00:00:00+07:00").getTime();
     // Đặt thành false khi gửi trang để mở thư theo giờ sinh nhật và dùng API thật.
     const PREVIEW_MODE = true;
@@ -620,18 +621,17 @@
 
     window.addEventListener("resize", stopFireworks);
 
-    function openGiftScreen(data) {
+    function openGiftScreen(isPreview = false) {
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;
       }
 
-      const amount = data ? Number(data.amount) : 1000000;
-      const hasAmount = Number.isFinite(amount) && amount > 0;
-      balanceTitle.textContent = data ? "Biến động số dư" : "Biến động số dư · Xem thử";
-      balanceDetail.textContent = data ? "Đã nhận quà sinh nhật" : "Khoản quà minh họa";
-      balanceAmount.textContent = hasAmount ? `+${formatVnd.format(amount)}` : "";
-      balanceAmount.hidden = !hasAmount;
+      const amount = isPreview ? 1000000 : GIFT_DISPLAY_AMOUNT;
+      balanceTitle.textContent = isPreview ? "Biến động số dư · Xem thử" : "Biến động số dư";
+      balanceDetail.textContent = isPreview ? "Khoản quà minh họa" : "Đã nhận quà sinh nhật";
+      balanceAmount.textContent = `+${formatVnd.format(amount)}`;
+      balanceAmount.hidden = false;
       if (!childPhoto.hasAttribute("src")) childPhoto.src = "birthday-child.jpg";
 
       go("unlocked");
@@ -644,7 +644,7 @@
         const res = await fetch(API_URL, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
-        if (requestTimer === pollTimer && data.unlocked) openGiftScreen(data);
+        if (requestTimer === pollTimer && data.unlocked) openGiftScreen();
       } catch (_) {
         // Lần kiểm tra tiếp theo vẫn tự chạy nếu kết nối gián đoạn.
       }
@@ -697,7 +697,7 @@
 
     previewRevealButton.addEventListener("click", () => {
       if (!PREVIEW_MODE || currentScreen !== "waiting") return;
-      openGiftScreen();
+      openGiftScreen(true);
     });
 
     testSignalButton.addEventListener("click", () => {
